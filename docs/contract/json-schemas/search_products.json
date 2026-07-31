@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plx.dev/schemas/search_products.json",
+  "title": "search_products",
+  "description": "Busca produtos no ecossistema PLX com filtros por nicho, plataforma e métricas.",
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "string",
+      "description": "Termo de busca — nicho (ex: 'emagrecimento'), nome do produto, ou palavra-chave",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["kiwify", "hotmart", "eduzz", "all"],
+      "default": "all",
+      "description": "Plataforma de checkout"
+    },
+    "min_revenue": {
+      "type": "number",
+      "description": "Receita mínima estimada (BRL)",
+      "minimum": 0
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    }
+  },
+  "required": ["query"],
+  "additionalProperties": false
+}

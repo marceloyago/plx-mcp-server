@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plx.dev/schemas/get_checkout.json",
+  "title": "get_checkout",
+  "description": "Retorna a estrutura completa de um checkout (oferta, upsell, downsell).",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "description": "ID do produto no ecossistema PLX"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL do checkout (alternativa ao product_id)"
+    }
+  },
+  "oneOf": [
+    { "required": ["product_id"] },
+    { "required": ["url"] }
+  ],
+  "additionalProperties": false
+}

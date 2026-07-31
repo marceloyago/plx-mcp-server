@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plx.dev/schemas/analyze_spy.json",
+  "title": "analyze_spy",
+  "description": "Inteligência competitiva: produtos, ofertas e criativos mais acessados.",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["checkouts", "products", "creatives", "ads"],
+      "description": "Categoria de inteligência competitiva"
+    },
+    "period": {
+      "type": "string",
+      "enum": ["24h", "7d", "30d"],
+      "default": "7d",
+      "description": "Período de análise"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    }
+  },
+  "required": ["category"],
+  "additionalProperties": false
+}
