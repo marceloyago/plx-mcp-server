@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schemas/mcp.schema.json",
+  "name": "plx-mcp-server",
+  "version": "0.1.0",
+  "description": "PLX Model Context Protocol Server — tools, resources e prompts do ecossistema PLX",
+  "transport": ["stdio", "sse", "streamable-http"],
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true,
+    "logging": true,
+    "sampling": false
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Busca produtos no ecossistema PLX com filtros por nicho, plataforma e métricas.",
+      "stability": "experimental"
+    },
+    {
+      "name": "get_checkout",
+      "description": "Retorna a estrutura completa de um checkout (oferta, upsell, downsell).",
+      "stability": "experimental"
+    },
+    {
+      "name": "analyze_spy",
+      "description": "Inteligência competitiva: produtos, ofertas e criativos mais acessados.",
+      "stability": "experimental"
+    }
+  ],
+  "resources": [
+    {
+      "uri": "plx://products/featured",
+      "description": "Produtos em alta no momento",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "plx://metrics/summary",
+      "description": "Resumo de métricas do ecossistema",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "analyze_offer",
+      "description": "Analisa uma oferta e sugere melhorias de estrutura e copy."
+    }
+  ]
+}

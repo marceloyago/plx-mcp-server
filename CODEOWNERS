@@ -1,0 +1,18 @@
+# Code Owners
+# Estes usuários serão automaticamente requestados como reviewers em PRs
+# que tocam as áreas abaixo.
+
+# Contract (tools, resources, prompts) — mudanças contratuais
+/docs/contract/                 @marceloyago
+
+# Security — auth, threat model, prompt-injection
+/docs/security/                 @marceloyago
+
+# Architecture — ADRs, C4, data-flow
+/docs/architecture/             @marceloyago
+
+# Lifecycle — versioning, deprecation, migration
+/docs/lifecycle/                @marceloyago
+
+# Raiz do repo
+/*                              @marceloyago
